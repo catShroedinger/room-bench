@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Проверка скорости комнаты</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Golos;src:url(after/assets/golos-cyrillic.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(after/assets/golos-latin.woff2) format("woff2");font-weight:400 900}
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{height:100svh;overflow:hidden;background:#cdbfae url(after/assets/still.webp) center/cover;color:#1d1c1a;font:17px/1.45 Golos,system-ui,sans-serif}
+main{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:30px 32px 32px;background:#f8f0e3;box-shadow:0 2px 3px rgba(50,28,10,.25),0 18px 50px rgba(50,28,10,.35);border-radius:3px}
+h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;text-wrap:balance}
+p+p{margin-top:10px}
+button{font:600 18px/1 Golos,system-ui,sans-serif;min-height:52px;padding:0 26px;margin-top:22px;border:0;border-radius:4px;background:#2540a0;color:#fbf7ee;cursor:pointer}
+button:hover{background:#1c3285}button:focus-visible{outline:3px solid #2540a0;outline-offset:3px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;margin-top:20px}
+dt{font-weight:600}dd{margin:0}dd i{display:block;height:14px;border-radius:2px;background:#b9a88f}dd.new i{background:#2540a0}dd b{font-weight:600}
+.big{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-top:14px}.big small{display:block;font-size:17px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:4px}
+.shot{font-weight:600;margin-top:16px}
+.credits{margin-top:22px;font-size:13px;line-height:1.5;color:#5d5245}.credits summary{cursor:pointer;padding:6px 0}.credits a{color:inherit}
+.small{color:#5d5245;font-size:15px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f4eadc}
+#bar{position:fixed;z-index:2;left:50%;top:12px;translate:-50% 0;width:max-content;max-width:calc(100vw - 24px);padding:10px 18px;border-radius:4px;background:#2540a0;color:#fbf7ee;font-weight:500;text-align:center;box-shadow:0 2px 10px rgba(50,28,10,.3)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="card">
+  <h1 id="title">Проверка скорости комнаты</h1>
+  <p id="text">Страница сама прокрутит комнату два раза: как было и как стало. Это займёт около минуты. Ничего не трогайте и не сворачивайте окно.</p>
+  <p id="big" class="big" hidden></p>
+  <dl id="bars" hidden></dl>
+  <p id="note" class="small" style="margin-top:16px" hidden></p>
+  <p id="shot" class="shot" hidden>Сделайте снимок этого экрана и пришлите Claude.</p>
+  <button id="go">Начать проверку</button>
+  <details class="credits"><summary>Авторы 3D-моделей</summary><p><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/modern-upholstered-armchair-4096px2-fd402ff0f1654eb4b5ec20a832b6895c">Modern Upholstered Armchair</a> (Mark Peters), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/modern-upholstered-dining-chair-16974357da424390b48d9ad2eff6e07f">Modern Upholstered Dining Chair</a> (SaretiX), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/ficus-lyrata-type3-bc3995db103c42ff821a00c72e12258c">Ficus lyrata Type3</a> (heyyodd), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/peace-lily-9036c0e1761b471aa4e8035d8e972308">Peace Lily</a> (aqpetteri), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/free-pothos-potted-plant-money-plant-e9832f38484f4f85b3f9081b51fa3799">Pothos Potted Plant</a> (AllQuad), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/scandinavian-rounded-side-table-0c28b754538942599dc38501f55cdc0a">Scandinavian Rounded Side Table</a> (K-ro), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/chess-set-e85d57303a584cf494aaa1fe655b6703">Chess Set</a> (stealth86), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/desk-lamp-ebbe7f6027364a35a266e2cc1d8974b4">Desk Lamp</a> (sui), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/floor-lamp-61bdf5230e5f44b3b5ea53d95f2ab872">Floor Lamp</a> (Agha.Najam), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/skiing-lady-52aabb1e0773487b93a6e56d0f0b875b">Skiing Lady</a> (lancehuang526), <a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/hp-laser-jet-pro-printer-efa71da7b59b420a92303296f4e12a97">HP Laser Jet Pro Printer</a> (Pradeep.Kumar2). Лицензия <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>, модели изменены.</p></details>
+</main>
+<div id="bar" role="status" hidden></div>
+<script type="module">
+const $ = id => document.getElementById(id), NAMES = { before: 'Было', after: 'Стало' }, KEYS = ['before', 'after'];
+const mark = v => { try { v ? sessionStorage.setItem('run', v) : sessionStorage.removeItem('run'); } catch {} }, lost = (() => { try { return sessionStorage.getItem('run'); } catch {} })();   // если телефон сам перезагрузил страницу, об этом надо сказать
+const run = (dir, n) => new Promise((ok, no) => {
+  const f = document.createElement('iframe'), t = setTimeout(() => end(no, Error('Проверка не закончилась за две минуты')), 120000);
+  const end = (how, v) => { clearTimeout(t); removeEventListener('message', hear); f.remove(); how(v); };
+  const hear = e => { const d = e.data; if (e.source !== f.contentWindow || !d?.speed) return; if (d.step) { $('bar').textContent = `${n} из 2: ${d.step}`; mark($('bar').textContent); } if (d.fail) end(no, Error(d.fail)); if (d.done) end(ok, d.done); };
+  addEventListener('message', hear); $('bar').textContent = `${n} из 2: загружаю комнату`; mark($('bar').textContent); f.src = dir + '/index.html'; f.title = NAMES[dir]; document.body.append(f);
+});
+const word = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
+const stops = s => s < .15 ? 'без замираний' : `замирания ${s.toFixed(1).replace('.', ',')} с`;
+function show(r, hidden) {
+  const a = r.after, good = a.fps >= 50 && a.stall < .6;
+  $('title').textContent = good ? 'Идёт плавно' : a.fps >= 30 ? 'Идёт, но ещё подтормаживает' : 'Пока медленно';
+  const kadr = n => word(n, 'кадр', 'кадра', 'кадров');
+  $('big').innerHTML = ''; $('big').append(`${r.before.fps} → ${a.fps}`, Object.assign(document.createElement('small'), { textContent: `было и стало, ${kadr(a.fps)} в секунду` })); $('big').hidden = $('shot').hidden = false;
+  $('text').textContent = `Было: ${stops(r.before.stall)}. Стало: ${stops(a.stall)}.`;
+  const top = Math.max(60, r.before.fps, a.fps); $('bars').replaceChildren(...KEYS.flatMap(k => { const t = document.createElement('dt'), d = document.createElement('dd'), i = document.createElement('i'), v = document.createElement('dd'), b = document.createElement('b'); t.textContent = NAMES[k]; i.style.width = r[k].fps / top * 100 + '%'; d.append(i); if (k === 'after') d.className = 'new'; b.textContent = r[k].fps; v.append(b); return [t, d, v]; }));
+  $('bars').hidden = $('note').hidden = false; const p = x => Object.values(x.parts).map(q => q.fps).join('/'), sec = x => (x.loaded / 1000).toFixed(1).replace('.', ',');
+  $('note').textContent = `${hidden ? 'Окно сворачивали, числа могут быть неточными. ' : ''}Прокрутка/осмотр/вечер/день: ${p(r.before)} и ${p(a)}. Самый долгий кадр: ${Math.max(...Object.values(r.before.parts).map(q => q.worst))} и ${Math.max(...Object.values(a.parts).map(q => q.worst))} мс. Загрузка: ${sec(r.before)} и ${sec(a)} с. Чёткость: ${r.before.sharp}% и ${a.sharp}%. Экран: ${a.size}.`; $('go').textContent = 'Повторить'; $('card').hidden = false;
+}
+$('go').onclick = async () => {
+  $('card').hidden = true; $('bar').hidden = false; let hidden = false; const see = () => { if (document.hidden) hidden = true; }; document.addEventListener('visibilitychange', see); const r = {};
+  try { for (const [i, k] of KEYS.entries()) { r[k] = await run(k, i + 1); await new Promise(q => setTimeout(q, 1500)); } show(r, hidden); }
+  catch (e) { r.error = e.message; $('title').textContent = 'Проверка не удалась'; $('text').textContent = e.message + '. Обновите страницу и попробуйте ещё раз.'; $('bars').hidden = $('note').hidden = $('big').hidden = true; $('shot').hidden = false; $('go').textContent = 'Повторить'; $('card').hidden = false; }
+  mark(); $('bar').hidden = true; document.removeEventListener('visibilitychange', see);
+};
+if (lost) { mark(); $('title').textContent = 'Телефон перезагрузил страницу'; $('text').textContent = `Проверка оборвалась на шаге «${lost}». Скорее всего, не хватило памяти. Это тоже полезный результат.`; $('shot').hidden = false; $('go').textContent = 'Попробовать ещё раз'; }
+</script>
+</body>
+</html>
