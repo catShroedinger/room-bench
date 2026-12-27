@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <style>
-@font-face{font-family:Golos;src:url(after2/assets/golos-cyrillic.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Golos;src:url(after2/assets/golos-latin.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Golos;src:url(after3/assets/golos-cyrillic.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(after3/assets/golos-latin.woff2) format("woff2");font-weight:400 900}
 :root{color-scheme:light}
 *{box-sizing:border-box;margin:0}
-body{height:100svh;overflow:hidden;background:#cdbfae url(after2/assets/still.webp) center/cover;color:#1d1c1a;font:17px/1.45 Golos,system-ui,sans-serif}
+body{height:100svh;overflow:hidden;background:#cdbfae url(after3/assets/still.webp) center/cover;color:#1d1c1a;font:17px/1.45 Golos,system-ui,sans-serif}
 main{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(560px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;padding:30px 32px 32px;background:#f8f0e3;box-shadow:0 2px 3px rgba(50,28,10,.25),0 18px 50px rgba(50,28,10,.35);border-radius:3px}
 h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.01em;margin-bottom:12px;text-wrap:balance}
 p+p{margin-top:10px}
@@ -47,7 +47,7 @@ const run = (dir, n) => new Promise((ok, no) => {
   const f = document.createElement('iframe'), t = setTimeout(() => end(no, Error('Проверка не закончилась за две минуты')), 120000);
   const end = (how, v) => { clearTimeout(t); removeEventListener('message', hear); f.remove(); how(v); };
   const hear = e => { const d = e.data; if (e.source !== f.contentWindow || !d?.speed) return; if (d.step) { $('bar').textContent = `${n} из 2: ${d.step}`; mark($('bar').textContent); } if (d.fail) end(no, Error(d.fail)); if (d.done) end(ok, d.done); };
-  addEventListener('message', hear); $('bar').textContent = `${n} из 2: загружаю комнату`; mark($('bar').textContent); f.src = dir + '2/index.html'; f.title = NAMES[dir]; document.body.append(f);
+  addEventListener('message', hear); $('bar').textContent = `${n} из 2: загружаю комнату`; mark($('bar').textContent); f.src = dir + '3/index.html'; f.title = NAMES[dir]; document.body.append(f);
 });
 const word = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
 const stops = s => s < .15 ? 'без замираний' : `замирания ${s.toFixed(1).replace('.', ',')} с`;
