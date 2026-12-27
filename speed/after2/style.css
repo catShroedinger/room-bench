@@ -197,3 +197,5 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pen);outline-offset
 h1:focus{outline:none}
 @media(max-width:699px){.lip.pull #top,.lip.pull #hint{transform:translateY(calc(var(--pull)*-1))}}
 @media(max-width:699px){.card img{margin-top:8px}}
+
+#sheet.rest,#sheet.rest *{animation-play-state:paused!important}
