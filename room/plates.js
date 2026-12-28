@@ -1,5 +1,7 @@
-export const plates={pl:{value:null},pe:{value:null},pn:{value:0}};const SHEET=`uniform sampler2D pl,pe;uniform float pn;
+export const plates={pl:{value:null},pe:{value:null},pn:{value:0}};export const got={n:0};const SHEET=`uniform sampler2D pl,pe;uniform float pn;
   vec4 plain(vec3 p,vec3 n){if(pn<.5)return vec4(0.);n=abs(n);vec4 r;vec2 q;float m=256.,k=1.;
+   if(p.x>-.75&&p.x<.42&&p.y>.7&&p.y<1.12&&p.z<.2)return vec4(0.);   // за принтером и ноутбуком лежит провод: на чистой стене его нет
+   if(p.y<.05&&p.x>-.75&&p.x<1.79&&p.z>.88&&p.z<2.86)return vec4(0.);   // ковёр: с чистой картинки он выходит мыльным
    if(n.z>.9&&p.z>-.004&&(p.z<.004||p.z<.03&&(p.y<.12||abs(p.x)<.76&&p.y>1.12&&p.y<2.14))){r=vec4(1000.,0.,986.,717.);q=vec2((p.x+1.7)/3.85,(2.8-p.y)/2.8);}
    else if(n.y>.9&&p.y>-.004&&p.y<.03){r=vec4(0.,0.,986.,1178.);k=.6;q=vec2((p.x+1.7)/3.85,p.z/4.6);}
    else if(n.y>.9&&abs(p.y-.75)<.004&&p.z<.82){r=vec4(1000.,730.,820.,410.);k=.6;q=vec2((p.x+.8)/1.6,(p.z-.02)/.8);m=512.;}
