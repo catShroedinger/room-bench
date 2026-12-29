@@ -21,6 +21,7 @@ button{font:600 17px system-ui;padding:14px 18px;border:0;border-radius:12px;bac
 [hidden]{display:none!important}
 #done{--f:clamp(11.5px,1.86svh,14px);font-size:var(--f);line-height:1.28}
 #card.res{padding:8px 12px}
+#done.few{font-size:clamp(14px,2.3svh,17px);line-height:1.45}
 #done h2{font-size:1.22em;line-height:1.25}
 #done h3{font-size:1.05em;margin-top:.55em}
 #done p{margin:.1em 0}
@@ -40,7 +41,7 @@ button{font:600 17px system-ui;padding:14px 18px;border:0;border-radius:12px;bac
 <div id="bar" hidden role="status"></div>
 <main id="card"><div id="start">
 <h1>Замер прокрутки</h1>
-<p>Страница сама несколько раз пролистает комнату и покажет итог. Это около 7 минут.</p>
+<p>Страница сама несколько раз пролистает комнату и покажет итог. Это <span id="mins">около 7 минут</span>.</p>
 <ul><li>Не трогайте экран и не сворачивайте браузер.</li><li>Звонки и другие программы лучше закрыть.</li><li>В конце сделайте снимок экрана.</li></ul>
 <p class="warn" id="warn" hidden></p>
 <button id="go">Начать</button>
