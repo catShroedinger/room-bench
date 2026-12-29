@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Замер прокрутки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#f4eadc;color:#2b2622;font:17px/1.45 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+iframe{position:fixed;left:0;right:0;top:0;margin:0 auto;width:min(100%,430px);height:100vh;height:100lvh;border:0;pointer-events:none}
+#bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:406px;margin:auto;padding:10px 14px;border-radius:12px;background:#fffdf8;font-size:15px;pointer-events:none}
+#card{position:fixed;inset:0;overflow:auto;background:#f4eadc;padding:16px}
+#card>div{max-width:430px;margin:auto}
+#start{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1{font-size:26px;line-height:1.2}
+ul{padding-left:20px}
+button{font:600 17px system-ui;padding:14px 18px;border:0;border-radius:12px;background:#2545a0;color:#fff}
+.warn{padding:12px 14px;border-radius:12px;background:#fff1c9}
+[hidden]{display:none!important}
+#done{--f:clamp(11.5px,1.86svh,14px);font-size:var(--f);line-height:1.28}
+#card.res{padding:8px 12px}
+#done h2{font-size:1.22em;line-height:1.25}
+#done h3{font-size:1.05em;margin-top:.55em}
+#done p{margin:.1em 0}
+#done table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums}
+#done td{text-align:right;padding:.09em 0;white-space:nowrap}
+#done td:first-child{text-align:left}
+#done .h td{color:#6d645b;white-space:normal;vertical-align:bottom;line-height:1.1;padding-left:6px}
+#done .big td{font-weight:700;font-size:1.12em}
+#done .cut td{border-top:1px solid #d8cab4;padding-top:.25em}
+#done small{color:#6d645b;font-size:.88em}
+#done .btns{display:flex;gap:8px;margin-top:.5em}
+#done button{flex:1;padding:.6em;font-size:1em}
+#done button+button{background:#e3d5bf;color:#2b2622}
+</style>
+</head>
+<body>
+<div id="bar" hidden role="status"></div>
+<main id="card"><div id="start">
+<h1>Замер прокрутки</h1>
+<p>Страница сама несколько раз пролистает комнату и покажет итог. Это около 7 минут.</p>
+<ul><li>Не трогайте экран и не сворачивайте браузер.</li><li>Звонки и другие программы лучше закрыть.</li><li>В конце сделайте снимок экрана.</li></ul>
+<p class="warn" id="warn" hidden></p>
+<button id="go">Начать</button>
+</div><div id="done" hidden></div></main>
+<script type="module" src="run.js"></script>
+</body>
+</html>
