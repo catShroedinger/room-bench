@@ -1,11 +1,11 @@
 // Замер прокрутки комнаты. Версии идут вперемешку, каждая загружается заново в своём окне. Ничего никуда не отправляет, итог хранится только в этом браузере.
-const Q = new URLSearchParams(location.search), QUICK = Q.has('quick'), NEW = Q.has('new'), KEY = NEW ? 'room-scroll-2' : 'room-scroll-1', $ = s => document.querySelector(s);
+const Q = new URLSearchParams(location.search), QUICK = Q.has('quick'), NEW = Q.has('new'), KEY = NEW ? 'room-scroll-3' : 'room-scroll-1', $ = s => document.querySelector(s);
 const sl = ms => new Promise(r => setTimeout(r, ms)), mean = a => a.reduce((x, y) => x + y, 0) / a.length, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
 const SCROLL = QUICK ? 3000 : 12000, TICK = 1000 / 60;
 // pin: чёткость закреплена, иначе страница сама снижает её по-разному и сравнение нечестное
 const KINDS = {
   a: { name: 'первая', url: 'a/' }, b: { name: 'вторая', url: 'b/' }, c: { name: 'нынеш\u00adняя', url: 'c/' },
-  was: { name: 'было', url: 'c/' }, now: { name: 'стало', url: 'n/' },      // ?new: проверка правки «без сглаживания на телефоне»
+  was: { name: 'было', url: 'n/' }, now: { name: 'стало', url: 'm/' },      // ?new: 18 «без сглаживания» против 19 «края бумаги»
   base: { name: 'как есть', url: 'd/?v=base', pin: 1.2 }, walls: { name: 'без чистых стен', url: 'd/?v=walls', pin: 1.2 }, smooth: { name: 'без сглажи\u00adвания', url: 'd/?v=smooth', pin: 1.2 }, canvas: { name: 'малый холст', url: 'd/?v=canvas', pin: 1.2 },
 };
 // Порядок уравновешен: у каждой версии одинаковая средняя очередь, поэтому нагрев телефона достаётся всем поровну
